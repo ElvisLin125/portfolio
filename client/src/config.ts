@@ -5,7 +5,7 @@ export const portfolioConfig = {
   projects: [
     {
       id: 4,
-      title: "Clubhouse — Daily Golf",
+      title: "Pardle",
       description:
         "A daily browser golf game with one hole to finish in four strokes. Play the daily challenge, revisit past holes, or work on your swing at the practice range.",
       videoUrl:
