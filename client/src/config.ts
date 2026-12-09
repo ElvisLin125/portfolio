@@ -25,6 +25,8 @@ export const portfolioConfig = {
         "Vite",
         "Vinext",
         "Vercel",
+        "Claude",
+        "Codex",
       ],
       featured: true,
     },
