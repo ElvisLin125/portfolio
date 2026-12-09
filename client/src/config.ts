@@ -4,6 +4,17 @@ export const portfolioConfig = {
   resumeUrl: "/Elvis_Lin_Fullstack_Resume.pdf",
   projects: [
     {
+      id: 4,
+      title: "Clubhouse — Daily Golf",
+      description:
+        "A daily browser golf game with one hole to finish in four strokes. Play the daily challenge, revisit past holes, or work on your swing at the practice range.",
+      videoUrl:
+        "https://res.cloudinary.com/ddxbfapey/video/upload/v1796846063/Untitled_u3ml9z.mov",
+      link: "https://pardle-phi.vercel.app/",
+      techStack: ["Vercel"],
+      featured: true,
+    },
+    {
       id: 0,
       title: "Betty's Bakery",
       description:

@@ -26,9 +26,12 @@ export function log(message: string, source = "express") {
     await setupVite(httpServer, app);
   }
 
-  const port = parseInt(process.env.PORT || "5000", 10);
+  const port = parseInt(process.env.PORT || "5173", 10);
   // Bind to localhost and avoid reusePort on platforms where it's unsupported
   httpServer.listen(port, "127.0.0.1", () => {
-    log(`serving on port ${port}`);
+    const address = httpServer.address();
+    if (address && typeof address === "object") {
+      log(`serving at http://127.0.0.1:${address.port}`);
+    }
   });
 })();
