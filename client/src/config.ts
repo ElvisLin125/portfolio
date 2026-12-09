@@ -11,7 +11,21 @@ export const portfolioConfig = {
       videoUrl:
         "https://res.cloudinary.com/ddxbfapey/video/upload/v1796846063/Untitled_u3ml9z.mov",
       link: "https://pardle-phi.vercel.app/",
-      techStack: ["Vercel"],
+      techStack: [
+        "Three.js",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Web Audio API",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Radix UI",
+        "Node.js",
+        "npm",
+        "Vite",
+        "Vinext",
+        "Vercel",
+      ],
       featured: true,
     },
     {
