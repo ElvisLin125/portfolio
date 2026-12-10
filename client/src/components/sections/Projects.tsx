@@ -17,7 +17,7 @@ export function Projects() {
     return (
       <section
         id="projects"
-        className="py-32 px-6 md:px-12 border-t border-white/10 flex justify-center"
+        className="projects-surface px-6 md:px-12 flex justify-center"
       >
         <div className="animate-pulse w-32 h-1 bg-white/20" />
       </section>
@@ -30,13 +30,14 @@ export function Projects() {
     <section
       id="projects"
       ref={containerRef}
-      className="py-32 px-6 md:px-12 bg-background relative z-10"
+      className="projects-surface px-6 md:px-12"
     >
+      <div aria-hidden="true" className="section-atmosphere projects-atmosphere" />
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           className="mb-24 flex items-baseline justify-between border-b border-white/10 pb-8"
         >
@@ -54,7 +55,7 @@ export function Projects() {
               key={project.id}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-20%" }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
               className="group relative flex flex-col md:flex-row gap-8 md:gap-16 items-center"
             >

@@ -5,7 +5,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="py-32 md:py-48 px-6 md:px-12 bg-white text-black relative"
+      className="contact-surface px-6 md:px-12"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20">
         <motion.div
@@ -14,7 +14,7 @@ export function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="font-sans text-xs tracking-[0.2em] uppercase text-black/40 mb-8">
+          <p className="font-sans text-xs tracking-[0.2em] uppercase text-white/75 mb-8">
             Scene 04 &mdash; Finale
           </p>
           <h2 className="text-6xl md:text-[8vw] leading-[0.85] font-serif tracking-tighter mb-12">
@@ -23,7 +23,7 @@ export function Contact() {
             <span className="italic text-accent">Contact.</span>
           </h2>
 
-          <div className="space-y-4 font-sans text-sm tracking-wider uppercase text-black/60">
+          <div className="space-y-4 font-sans text-sm tracking-wider uppercase text-white/75">
             <p>Based in {portfolioConfig.contact.location}</p>
             <p>{portfolioConfig.contact.status}</p>
           </div>
@@ -40,7 +40,7 @@ export function Contact() {
               href={portfolioConfig.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-sans text-base uppercase tracking-wider text-black/80 hover:text-black transition-colors"
+              className="inline-flex items-center gap-2 font-sans text-base uppercase tracking-wider text-white/90 hover:text-white transition-colors"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -57,7 +57,7 @@ export function Contact() {
               href={portfolioConfig.contact.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-sans text-base uppercase tracking-wider text-black/80 hover:text-black transition-colors"
+              className="inline-flex items-center gap-2 font-sans text-base uppercase tracking-wider text-white/90 hover:text-white transition-colors"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -75,7 +75,7 @@ export function Contact() {
             onClick={() =>
               window.open(`mailto:${portfolioConfig.contact.email}`)
             }
-            className="border border-black px-6 py-3 font-sans text-sm tracking-[0.2em] uppercase hover:bg-black hover:text-white transition-colors duration-300"
+            className="border border-white/50 px-6 py-3 font-sans text-sm tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-colors duration-300"
           >
             Email Me
           </button>

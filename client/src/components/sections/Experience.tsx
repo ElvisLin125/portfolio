@@ -1,6 +1,34 @@
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useExperiences } from "@/hooks/use-portfolio";
 import { portfolioConfig } from "@/config";
+
+const artworkAspectRatio = 1024 / 1536;
+
+function ExperienceArtwork() {
+  const artworkRef = useRef<HTMLDivElement>(null);
+  const [panelCount, setPanelCount] = useState(0);
+
+  useEffect(() => {
+    const artwork = artworkRef.current;
+    if (!artwork) return;
+
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (width > 0) setPanelCount(Math.ceil((height / width) * artworkAspectRatio));
+    });
+    observer.observe(artwork);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={artworkRef} aria-hidden="true" className="section-atmosphere experience-artwork">
+      {Array.from({ length: panelCount }, (_, index) => (
+        <div key={index} className="experience-artwork-panel" style={{ aspectRatio: artworkAspectRatio }} />
+      ))}
+    </div>
+  );
+}
 
 export function Experience() {
   const { data: experiences, isLoading } = useExperiences();
@@ -11,8 +39,9 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="py-32 px-6 md:px-12 border-t border-white/10"
+      className="experience-surface px-6 md:px-12"
     >
+      <ExperienceArtwork />
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -35,7 +64,7 @@ export function Experience() {
               View Full Resume &rarr;
             </motion.a>
           </div>
-          <p className="font-sans text-xs tracking-[0.2em] uppercase text-white/40 hidden md:block">
+          <p className="font-sans text-xs tracking-[0.2em] uppercase text-white/60 hidden md:block">
             Scene 02
           </p>
         </motion.div>
@@ -54,7 +83,7 @@ export function Experience() {
               }}
               className="group border-b border-white/10 py-10 md:py-16 flex flex-col md:flex-row md:items-baseline gap-4 md:gap-12 hover:bg-white/[0.02] transition-colors duration-500 px-4 md:px-8 -mx-4 md:-mx-8"
             >
-              <div className="w-full md:w-1/4 font-sans text-xs tracking-[0.1em] text-white/50 uppercase">
+              <div className="w-full md:w-1/4 font-sans text-xs tracking-[0.1em] text-white/75 uppercase">
                 {exp.startDate} &mdash; {exp.endDate}
               </div>
               <div className="w-full md:w-1/3">
@@ -66,7 +95,7 @@ export function Experience() {
                 </p>
               </div>
               <div className="w-full md:w-5/12">
-                <p className="font-sans text-white/50 text-sm leading-relaxed mb-4">
+                <p className="font-sans text-white/80 text-sm leading-relaxed mb-4">
                   {exp.description}
                 </p>
                 {exp.skills && exp.skills.length > 0 && (
@@ -74,7 +103,7 @@ export function Experience() {
                     {exp.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="font-sans text-[10px] tracking-wider uppercase bg-white/5 px-3 py-1 text-accent"
+                        className="font-sans text-[10px] tracking-wider uppercase bg-black/50 px-3 py-1 text-accent"
                       >
                         {skill}
                       </span>
