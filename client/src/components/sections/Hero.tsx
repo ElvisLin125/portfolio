@@ -1,13 +1,10 @@
+import { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { portfolioConfig } from "@/config";
-
-const motes = [
-  [66, 19], [83, 15], [91, 30], [75, 39], [87, 51], [70, 62],
-  [91, 68], [79, 26], [56, 24], [94, 18], [79, 56], [64, 76],
-  [82, 72], [91, 42], [69, 51],
-];
+import { HeroAtmosphere } from "./HeroAtmosphere";
 
 export function Hero() {
+  const surfaceRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -31,16 +28,8 @@ export function Hero() {
   };
 
   return (
-    <section className="hero-surface relative flex flex-col justify-center px-6 pb-10 pt-24 md:px-12 lg:min-h-[100svh] lg:pb-0 lg:pt-20">
-      <div aria-hidden="true" className="hero-atmosphere">
-        {motes.map(([x, y], index) => (
-          <span
-            key={x + ":" + y}
-            className="hero-mote"
-            style={{ left: x + "%", top: y + "%", animationDelay: -index * 1.7 + "s" }}
-          />
-        ))}
-      </div>
+    <section ref={surfaceRef} className="hero-surface relative flex flex-col justify-center px-6 pb-10 pt-24 md:px-12 lg:min-h-[100svh] lg:pb-0 lg:pt-20">
+      <HeroAtmosphere surfaceRef={surfaceRef} />
 
       <motion.div
         variants={containerVariants}
